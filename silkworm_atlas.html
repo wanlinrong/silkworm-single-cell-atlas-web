@@ -61,6 +61,33 @@ footer b{color:#2c4b40;font-weight:600}
 #stats .snote{color:#9bb0a6;font-size:10.5px;line-height:1.55;margin-top:7px}
 
 #msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:13px;color:#7b9187}
+
+#stats .srow.sub{padding-left:15px}
+#stats .srow.sub .sl{font-size:10.8px;color:#5f7a6e}
+#stats .srow.sub .sv b{font-weight:500;font-size:11px;color:#2c4b40}
+#stats .t4btn{margin-top:9px;width:100%;border:1px solid #c7ddd2;background:#fff;color:#125e40;border-radius:6px;padding:6px 8px;font-size:11px;cursor:pointer;font-family:inherit;letter-spacing:.2px}
+#stats .t4btn:hover{background:#eff8f2;border-color:#8fc3aa}
+#modal{position:fixed;inset:0;background:rgba(10,40,28,.42);display:none;align-items:center;justify-content:center;z-index:200;padding:22px}
+#modal.on{display:flex}
+#modal .panel{background:#fff;border:1px solid #cfe4d8;border-radius:10px;box-shadow:0 18px 60px rgba(9,42,29,.28);width:min(1120px,94vw);max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
+#modal .mh{display:flex;align-items:flex-start;gap:14px;padding:13px 18px 11px;border-bottom:1px solid #dfeee6}
+#modal .mh h3{font-size:13.5px;color:#103a2b;font-weight:600;margin-bottom:3px;line-height:1.4}
+#modal .mh p{font-size:11px;color:#7b9187;line-height:1.5;max-width:900px}
+#modal .x{margin-left:auto;border:1px solid #c7ddd2;background:#fff;color:#3f5c50;border-radius:6px;width:26px;height:26px;font-size:14px;line-height:1;cursor:pointer;flex:0 0 auto}
+#modal .x:hover{background:#eff8f2;color:#125e40}
+#modal .mb{overflow:auto;padding:0 16px}
+#modal table{border-collapse:collapse;width:100%;font-size:11.5px;font-variant-numeric:tabular-nums}
+#modal thead th{position:sticky;top:0;background:#f1f9f4;color:#26473b;font-weight:600;text-align:right;padding:7px 8px;border-bottom:1px solid #cfe4d8;white-space:nowrap;z-index:1}
+#modal thead th.l{text-align:left}
+#modal thead th .u{display:block;font-weight:400;font-size:9.5px;color:#8aa396;line-height:1.4}
+#modal tbody td{padding:5px 8px;text-align:right;border-bottom:1px solid #eef6f1;white-space:nowrap;color:#2c4b40}
+#modal tbody td.l{text-align:left}
+#modal tbody tr:nth-child(even) td{background:#fbfefc}
+#modal tbody tr:hover td{background:#f2faf6}
+#modal tbody tr.td td{border-top:1.2px solid #125e40;border-bottom:2px solid #125e40;font-weight:600;background:#fff}
+#modal td.z{color:#bcc9c2}
+#modal td.hi{color:#a05a2c;font-weight:500}
+#modal .mf{padding:8px 18px 11px;border-top:1px solid #dfeee6;font-size:10.5px;color:#8aa396;line-height:1.6;background:#fbfefc}
 </style>
 </head>
 <body>
@@ -82,16 +109,35 @@ footer b{color:#2c4b40;font-weight:600}
       <ul id="legend"></ul>
       <div id="stats">
         <div class="stt">Cell filtering steps</div>
-        <div class="srow"><span class="sl">Raw cells</span><span class="sv"><b>283,782</b></span></div>
-        <div class="srow"><span class="sl">After filtering<em>(nFeature &gt; 200, nCount &lt; q99)</em></span><span class="sv"><b>280,762</b><span class="dl">−3,020</span></span></div>
-        <div class="srow"><span class="sl"><span>After manual curation<i class="vb vb1">V1</i></span><em>(cells implausible for the tissue of origin)</em></span><span class="sv"><b>274,055</b><span class="dl">−6,707</span></span></div>
-        <div class="srow"><span class="sl"><span>After doublet and mitochondrial removal<i class="vb vb2">V2</i></span></span><span class="sv"><b>244,859</b><span class="dl">−29,196</span></span></div>
+        <div class="srow"><span class="sl">Raw barcodes</span><span class="sv"><b>283,782</b></span></div>
+        <div class="srow sub"><span class="sl">nFeature &lt; 200</span><span class="sv"><b>&#8722;174</b></span></div>
+        <div class="srow sub"><span class="sl">nCount &gt; q99</span><span class="sv"><b>&#8722;2,846</b></span></div>
+        <div class="srow"><span class="sl">After general QC<em>(threshold based)</em></span><span class="sv"><b>280,762</b><span class="dl">&#8722;3,020</span></span></div>
+        <div class="srow"><span class="sl"><span>After annotation curation<i class="vb vb1">V1</i></span><em>(cells implausible for the assigned cell type)</em></span><span class="sv"><b>274,055</b><span class="dl">&#8722;6,707</span></span></div>
+        <div class="srow sub"><span class="sl">Doublet (scDblFinder)</span><span class="sv"><b>&#8722;14,448</b></span></div>
+        <div class="srow sub"><span class="sl">No mt value</span><span class="sv"><b>&#8722;4,641</b></span></div>
+        <div class="srow sub"><span class="sl">percent.mt &#8805; 5%</span><span class="sv"><b>&#8722;10,107</b></span></div>
+        <div class="srow"><span class="sl"><span>Retained for analysis<i class="vb vb2">V2</i></span></span><span class="sv"><b>244,859</b><span class="dl">&#8722;29,196</span></span></div>
+        <button class="t4btn" id="t4open">Table 4 &#183; per-sample detail</button>
       </div>
 
     </aside>
     <div id="tip"></div>
     <div id="msg">Rendering 274,055 cells…</div>
   </main>
+  <div id="modal" aria-hidden="true">
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="t4title">
+      <div class="mh">
+        <div>
+          <h3 id="t4title">Table 4 &#183; Stepwise retention of cells across the 22 libraries</h3>
+          <p>Raw barcodes &#8594; nFeature &lt; 200 &#8594; nCount &gt; q99 &#8594; annotation curation &#8594; doublet &#8594; no mt value &#8594; percent.mt &#8805; 5%. Counts match the delivered vendor matrices (matrix / CelltypeMatrix / FilteredMatrix) library by library.</p>
+        </div>
+        <button class="x" id="t4close" aria-label="Close">&#215;</button>
+      </div>
+      <div class="mb"><table id="t4table"></table></div>
+      <div class="mf">Loss = (Raw &#8722; Retained V2) / Raw. HLF and HLM are the only libraries contributing cells with nFeature &lt; 200 (84 and 90). Verified against the vendor raw (283,782), annotated (280,762) and filtered (274,055) barcode sets.</div>
+    </div>
+  </div>
   <footer>
     <span>Cells <b id="fcells">274,055</b></span><span id="fnote"></span>
     <span>Genes <b>12,592</b> (plot only, no expression matrix)</span>
@@ -437,6 +483,55 @@ if(/[?&]v=2/.test(location.search) && verIdx>=0){ sel[verIdx]={}; sel[verIdx][1]
 setField(ctIdx);
 computeVis(); buildNote(); draw();
 document.getElementById("msg").style.display="none";
+})();
+</script>
+
+<script>
+(function(){
+  var ROWS = [["ASGF", "ASG", 13109, 0, 132, 341, 12636, 839, 166, 17, 11614, 11.4], ["ASGM", "ASG", 13682, 0, 137, 512, 13033, 835, 78, 64, 12056, 11.88], ["BRF", "BR", 20071, 0, 201, 70, 19800, 912, 410, 2578, 15900, 20.78], ["BRM", "BR", 20739, 0, 208, 210, 20321, 1298, 197, 184, 18642, 10.11], ["FBF", "FB", 16794, 0, 168, 287, 16339, 994, 211, 1, 15133, 9.89], ["FBM", "FB", 17290, 0, 173, 666, 16451, 1115, 267, 1615, 13454, 22.19], ["HLF", "HL", 7518, 84, 76, 70, 7288, 477, 85, 18, 6708, 10.77], ["HLM", "HL", 8082, 90, 81, 76, 7835, 473, 59, 58, 7245, 10.36], ["INF", "IN", 20498, 0, 205, 515, 19778, 1279, 362, 169, 17968, 12.34], ["INM", "IN", 20890, 0, 209, 402, 20279, 1290, 259, 410, 18320, 12.3], ["MGF", "MG", 3128, 0, 32, 2, 3094, 201, 8, 25, 2860, 8.57], ["MGM", "MG", 18190, 0, 182, 0, 18008, 203, 19, 0, 17786, 2.22], ["MPTF", "MPT", 16272, 0, 163, 394, 15715, 304, 83, 109, 15219, 6.47], ["MPTM", "MPT", 11513, 0, 116, 72, 11325, 348, 179, 2081, 8717, 24.29], ["MSGF", "MSG", 12324, 0, 124, 1302, 10898, 728, 228, 254, 9688, 21.39], ["MSGM", "MSG", 4563, 0, 46, 238, 4279, 275, 64, 65, 3875, 15.08], ["OV", "OV", 8457, 0, 85, 964, 7408, 451, 836, 2097, 4024, 52.42], ["PSGF", "PSG", 14797, 0, 148, 1, 14648, 655, 55, 0, 13938, 5.81], ["PSGM", "PSG", 15315, 0, 154, 187, 14974, 509, 183, 0, 14282, 6.75], ["PTGF", "PTG", 2056, 0, 21, 81, 1954, 109, 13, 157, 1675, 18.53], ["PTGM", "PTG", 5194, 0, 52, 213, 4929, 303, 76, 179, 4371, 15.85], ["TE", "TE", 13300, 0, 133, 104, 13063, 850, 803, 26, 11384, 14.41]];
+  var built=false, modal=document.getElementById("modal"), tbl=document.getElementById("t4table");
+  var fmt=function(n){return n.toLocaleString("en-US");};
+  var COLS=[
+    {k:"Sample",l:"Sample",c:"l"},{k:"Tissue",l:"Tissue",c:"l"},{k:"Raw",l:"Raw"},
+    {k:"nF",l:"nFeature",u:"&lt; 200"},{k:"nC",l:"nCount",u:"&gt; q99"},
+    {k:"cur",l:"Annotation",u:"curation"},{k:"v1",l:"Retained",u:"V1 (274,055)"},
+    {k:"dbl",l:"Doublet",u:"scDblFinder"},{k:"nomt",l:"No MT",u:"value"},
+    {k:"mt",l:"percent.mt",u:"&gt; 5%"},{k:"v2",l:"Retained",u:"V2 (244,859)"},{k:"loss",l:"Loss"}
+  ];
+  function build(){
+    if(built) return; built=true;
+    var h="<thead><tr>";
+    for(var c=0;c<COLS.length;c++){
+      var co=COLS[c];
+      h+='<th class="'+(co.c||"")+'">'+co.l+(co.u?'<span class="u">'+co.u+'</span>':'')+"</th>";
+    }
+    h+="</tr></thead><tbody>";
+    var T={Raw:0,nF:0,nC:0,cur:0,v1:0,dbl:0,nomt:0,mt:0,v2:0};
+    for(var r=0;r<ROWS.length;r++){
+      var R=ROWS[r];
+      h+="<tr><td class='l'>"+R[0]+"</td><td class='l'>"+R[1]+"</td>";
+      var vals=[R[2],R[3],R[4],R[5],R[6],R[7],R[8],R[9],R[10],R[11]];
+      var keys=["Raw","nF","nC","cur","v1","dbl","nomt","mt","v2"];
+      for(var v=0;v<9;v++){
+        T[keys[v]]+=vals[v];
+        var cls="";
+        if(v===1) cls= vals[v]?"hi":"z";
+        if(v===9) cls= vals[v]>20?"hi":"";
+        h+="<td"+(cls?' class="'+cls+'"':"")+">"+fmt(vals[v])+"</td>";
+      }
+      T.loss=(T.loss||0)+R[11];
+      h+='<td class="'+(R[11]>20?"hi":"")+'">'+R[11].toFixed(2)+"%</td></tr>";
+    }
+    h+='<tr class="td"><td class="l">Total</td><td class="l">All</td><td>'+fmt(T.Raw)+"</td><td>"+fmt(T.nF)+"</td><td>"+fmt(T.nC)+"</td><td>"+fmt(T.cur)+"</td><td>"+fmt(T.v1)+"</td><td>"+fmt(T.dbl)+"</td><td>"+fmt(T.nomt)+"</td><td>"+fmt(T.mt)+"</td><td>"+fmt(T.v2)+"</td><td>13.72%</td></tr>";
+    h+="</tbody>";
+    tbl.innerHTML=h;
+  }
+  function open(){ build(); modal.classList.add("on"); modal.setAttribute("aria-hidden","false"); }
+  function close(){ modal.classList.remove("on"); modal.setAttribute("aria-hidden","true"); }
+  var ob=document.getElementById("t4open"); if(ob) ob.addEventListener("click",open);
+  document.getElementById("t4close").addEventListener("click",close);
+  modal.addEventListener("click",function(e){ if(e.target===modal) close(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") close(); });
 })();
 </script>
 </body>
