@@ -113,10 +113,10 @@ footer b{color:#2c4b40;font-weight:600}
         <div class="srow sub"><span class="sl">nFeature &lt; 200</span><span class="sv"><b>&#8722;174</b></span></div>
         <div class="srow sub"><span class="sl">nCount &gt; q99</span><span class="sv"><b>&#8722;2,846</b></span></div>
         <div class="srow"><span class="sl">After general QC<em>(threshold based)</em></span><span class="sv"><b>280,762</b><span class="dl">&#8722;3,020</span></span></div>
-        <div class="srow"><span class="sl"><span>After annotation curation<i class="vb vb1">V1</i></span><em>(cells implausible for the assigned cell type)</em></span><span class="sv"><b>274,055</b><span class="dl">&#8722;6,707</span></span></div>
+        <div class="srow"><span class="sl"><span>After expert correction<i class="vb vb1">V1</i></span><em>(cells implausible for the assigned cell type)</em></span><span class="sv"><b>274,055</b><span class="dl">&#8722;6,707</span></span></div>
         <div class="srow sub"><span class="sl">Doublet (scDblFinder)</span><span class="sv"><b>&#8722;14,448</b></span></div>
         <div class="srow sub"><span class="sl">No mt value</span><span class="sv"><b>&#8722;4,641</b></span></div>
-        <div class="srow sub"><span class="sl">percent.mt &#8805; 5%</span><span class="sv"><b>&#8722;10,107</b></span></div>
+        <div class="srow sub"><span class="sl">percent.mt &#8805; 5%/30%</span><span class="sv"><b>&#8722;10,107</b></span></div>
         <div class="srow"><span class="sl"><span>Retained for analysis<i class="vb vb2">V2</i></span></span><span class="sv"><b>244,859</b><span class="dl">&#8722;29,196</span></span></div>
         <button class="t4btn" id="t4open">Table 4 &#183; per-sample detail</button>
       </div>
@@ -130,7 +130,7 @@ footer b{color:#2c4b40;font-weight:600}
       <div class="mh">
         <div>
           <h3 id="t4title">Table 4 &#183; Stepwise retention of cells across the 22 libraries</h3>
-          <p>Raw barcodes &#8594; nFeature &lt; 200 &#8594; nCount &gt; q99 &#8594; annotation curation &#8594; doublet &#8594; no mt value &#8594; percent.mt &#8805; 5%. Counts match the delivered vendor matrices (matrix / CelltypeMatrix / FilteredMatrix) library by library.</p>
+          <p>Raw barcodes &#8594; nFeature &lt; 200 &#8594; nCount &gt; q99 &#8594; expert correction &#8594; doublet &#8594; no mt value &#8594; percent.mt &#8805; 5%/30%. Counts match the delivered vendor matrices (matrix / CelltypeMatrix / FilteredMatrix) library by library.</p>
         </div>
         <button class="x" id="t4close" aria-label="Close">&#215;</button>
       </div>
@@ -494,9 +494,9 @@ document.getElementById("msg").style.display="none";
   var COLS=[
     {k:"Sample",l:"Sample",c:"l"},{k:"Tissue",l:"Tissue",c:"l"},{k:"Raw",l:"Raw"},
     {k:"nF",l:"nFeature",u:"&lt; 200"},{k:"nC",l:"nCount",u:"&gt; q99"},
-    {k:"cur",l:"Annotation",u:"curation"},{k:"v1",l:"Retained",u:"V1 (274,055)"},
+    {k:"cur",l:"Expert_correction"},{k:"v1",l:"Retained",u:"V1 (274,055)"},
     {k:"dbl",l:"Doublet",u:"scDblFinder"},{k:"nomt",l:"No MT",u:"value"},
-    {k:"mt",l:"percent.mt",u:"&gt; 5%"},{k:"v2",l:"Retained",u:"V2 (244,859)"},{k:"loss",l:"Loss"}
+    {k:"mt",l:"percent.mt",u:"&gt; 5% / 30%"},{k:"v2",l:"Retained",u:"V2 (244,859)"},{k:"loss",l:"Loss"}
   ];
   function build(){
     if(built) return; built=true;
