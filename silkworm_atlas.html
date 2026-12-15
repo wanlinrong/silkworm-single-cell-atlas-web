@@ -88,6 +88,27 @@ footer b{color:#2c4b40;font-weight:600}
 #modal td.z{color:#bcc9c2}
 #modal td.hi{color:#a05a2c;font-weight:500}
 #modal .mf{padding:8px 18px 11px;border-top:1px solid #dfeee6;font-size:10.5px;color:#8aa396;line-height:1.6;background:#fbfefc}
+
+#modal2 { position:fixed;inset:0;background:rgba(10,40,28,.42);display:none;align-items:center;justify-content:center;z-index:200;padding:22px }
+#modal2.on { display:flex }
+#modal2 .panel { background:#fff;border:1px solid #cfe4d8;border-radius:10px;box-shadow:0 18px 60px rgba(9,42,29,.28);width:min(1040px,94vw);max-height:88vh;display:flex;flex-direction:column;overflow:hidden }
+#modal2 .mh { display:flex;align-items:flex-start;gap:14px;padding:13px 18px 11px;border-bottom:1px solid #dfeee6 }
+#modal2 .mh h3 { font-size:13.5px;color:#103a2b;font-weight:600;margin-bottom:3px;line-height:1.4 }
+#modal2 .mh p { font-size:11px;color:#7b9187;line-height:1.5;max-width:900px }
+#modal2 .x { margin-left:auto;border:1px solid #c7ddd2;background:#fff;color:#3f5c50;border-radius:6px;width:26px;height:26px;font-size:14px;line-height:1;cursor:pointer;flex:0 0 auto }
+#modal2 .x:hover { background:#eff8f2;color:#125e40 }
+#modal2 .mb { overflow:auto;padding:0 16px }
+#modal2 table { border-collapse:collapse;width:100%;font-size:11.5px;font-variant-numeric:tabular-nums }
+#modal2 thead th { position:sticky;top:0;background:#f1f9f4;color:#26473b;font-weight:600;text-align:right;padding:7px 8px;border-bottom:1px solid #cfe4d8;white-space:nowrap;z-index:1 }
+#modal2 thead th.l { text-align:left }
+#modal2 thead th .u { display:block;font-weight:400;font-size:9.5px;color:#8aa396;line-height:1.4 }
+#modal2 tbody td { padding:5px 8px;text-align:right;border-bottom:1px solid #eef6f1;white-space:nowrap;color:#2c4b40 }
+#modal2 tbody td.l { text-align:left }
+#modal2 tbody tr:nth-child(even) td { background:#fbfefc }
+#modal2 tbody tr:hover td { background:#f2faf6 }
+#modal2 td.low { color:#b3372f;font-weight:700 }
+#modal2 .mf { padding:8px 18px 11px;border-top:1px solid #dfeee6;font-size:10.5px;color:#8aa396;line-height:1.6;background:#fbfefc }
+
 </style>
 </head>
 <body>
@@ -119,11 +140,12 @@ footer b{color:#2c4b40;font-weight:600}
         <div class="srow sub"><span class="sl">percent.mt &#8805; 5%/30%</span><span class="sv"><b>&#8722;10,107</b></span></div>
         <div class="srow"><span class="sl"><span>Retained for analysis<i class="vb vb2">V2</i></span></span><span class="sv"><b>244,859</b><span class="dl">&#8722;29,196</span></span></div>
         <button class="t4btn" id="t4open">Table 4 &#183; per-sample detail</button>
+        <button class="t4btn" id="t2open">Table 2 &#183; reads &amp; mapping rate</button>
       </div>
 
     </aside>
     <div id="tip"></div>
-    <div id="msg">Rendering 274,055 cells…</div>
+    <div id="msg">Rendering V2: 244,859 cells and nuclei after final QC; V1 retained set: 274,055 cells and nuclei&hellip;</div>
   </main>
   <div id="modal" aria-hidden="true">
     <div class="panel" role="dialog" aria-modal="true" aria-labelledby="t4title">
@@ -138,8 +160,58 @@ footer b{color:#2c4b40;font-weight:600}
       <div class="mf">Loss = (Raw &#8722; Retained V2) / Raw. HLF and HLM are the only libraries contributing cells with nFeature &lt; 200 (84 and 90). Verified against the vendor raw (283,782), annotated (280,762) and filtered (274,055) barcode sets.</div>
     </div>
   </div>
+  <div id="modal2" aria-hidden="true">
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="t2title">
+      <div class="mh">
+        <div>
+          <h3 id="t2title">Table 2 &#183; Sequencing output and genome mapping rate across the 22 libraries</h3>
+          <p>cDNA and oligo library read counts with QC pass rates, plus the genome mapping rate used in the main text. Asterisks mark libraries with a mapping rate below 40%.</p>
+        </div>
+        <button class="x" id="t2close" aria-label="Close">&#215;</button>
+      </div>
+      <div class="mb">
+        <table id="t2table">
+          <thead>
+            <tr>
+              <th class="l">Sample</th>
+              <th>cDNA reads<span class="u">raw count</span></th>
+              <th>cDNA clean rate</th>
+              <th>Oligo reads<span class="u">raw count</span></th>
+              <th>Oligo clean rate</th>
+              <th>Mapping rate<span class="u">unique, %</span></th>
+            </tr>
+          </thead>
+          <tbody>
+        <tr><td class="l">ASGF</td><td>1,124,559,143</td><td>91.70%</td><td>78,109,100</td><td>96.46%</td><td>53.17%</td></tr>
+        <tr><td class="l">ASGM</td><td>1,037,668,742</td><td>91.92%</td><td>71,321,202</td><td>96.52%</td><td>57.48%</td></tr>
+        <tr><td class="l">BRF</td><td>1,718,574,528</td><td>90.25%</td><td>157,868,817</td><td>96.82%</td><td>76.61%</td></tr>
+        <tr><td class="l">BRM</td><td>1,243,999,635</td><td>92.46%</td><td>62,037,139</td><td>96.32%</td><td>65.93%</td></tr>
+        <tr><td class="l">FBF</td><td>1,622,255,146</td><td>93.42%</td><td>159,123,641</td><td>96.87%</td><td>73.97%</td></tr>
+        <tr><td class="l">FBM</td><td>1,182,140,896</td><td>92.01%</td><td>62,630,854</td><td>96.26%</td><td>50.07%</td></tr>
+        <tr><td class="l">HLF</td><td>1,160,113,890</td><td>88.78%</td><td>104,089,799</td><td>95.47%</td><td class="low">*21.67%</td></tr>
+        <tr><td class="l">HLM</td><td>1,188,894,898</td><td>85.54%</td><td>106,411,260</td><td>95.65%</td><td class="low">*21.92%</td></tr>
+        <tr><td class="l">INF</td><td>1,176,481,677</td><td>90.74%</td><td>73,964,726</td><td>96.49%</td><td>50.80%</td></tr>
+        <tr><td class="l">INM</td><td>1,054,860,804</td><td>92.60%</td><td>70,416,631</td><td>96.56%</td><td>52.40%</td></tr>
+        <tr><td class="l">MGF</td><td>842,708,483</td><td>80.31%</td><td>30,444,462</td><td>95.31%</td><td class="low">*20.52%</td></tr>
+        <tr><td class="l">MGM</td><td>1,143,283,966</td><td>84.06%</td><td>52,097,318</td><td>97.10%</td><td class="low">*31.84%</td></tr>
+        <tr><td class="l">MPTF</td><td>960,945,287</td><td>88.14%</td><td>94,462,843</td><td>96.46%</td><td class="low">*15.55%</td></tr>
+        <tr><td class="l">MPTM</td><td>2,010,807,319</td><td>92.61%</td><td>83,825,435</td><td>96.70%</td><td class="low">*37.53%</td></tr>
+        <tr><td class="l">MSGF</td><td>1,068,891,074</td><td>91.26%</td><td>80,201,836</td><td>96.68%</td><td class="low">*27.69%</td></tr>
+        <tr><td class="l">MSGM</td><td>1,025,593,273</td><td>92.13%</td><td>82,013,004</td><td>96.65%</td><td class="low">*23.66%</td></tr>
+        <tr><td class="l">PSGF</td><td>1,635,374,399</td><td>89.71%</td><td>107,894,244</td><td>96.40%</td><td>43.89%</td></tr>
+        <tr><td class="l">PSGM</td><td>1,014,917,129</td><td>87.09%</td><td>108,081,755</td><td>96.29%</td><td class="low">*33.99%</td></tr>
+        <tr><td class="l">PTGF</td><td>670,441,153</td><td>91.83%</td><td>154,976,697</td><td>96.10%</td><td>59.68%</td></tr>
+        <tr><td class="l">PTGM</td><td>676,038,896</td><td>91.09%</td><td>156,053,274</td><td>95.99%</td><td>62.18%</td></tr>
+        <tr><td class="l">OV</td><td>1,272,885,431</td><td>92.20%</td><td>101,917,304</td><td>96.42%</td><td>59.19%</td></tr>
+        <tr><td class="l">TE</td><td>1,267,119,201</td><td>93.25%</td><td>94,880,603</td><td>96.11%</td><td>85.87%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mf">Mapping rate is the fraction of clean reads uniquely mapped to the <i>Bombyx mori</i> reference genome (GCF_030269925.1) with STAR/PISA. Nine libraries are below 40%: HLF, HLM, MGF, MGM, MPTF, MPTM, MSGF, MSGM and PSGM; the range is 15.55% (MPTF) to 85.87% (TE). Tissue-intrinsic causes (mulberry residue and gut microbiota, rRNA carryover after poly(A) enrichment, and incomplete annotation of repetitive regions) are discussed in the main text.</div>
+    </div>
+  </div>
   <footer>
-    <span>Cells <b id="fcells">274,055</b></span><span id="fnote"></span>
+    <span>Cells <b id="fcells">244,859</b> (V2)</span><span id="fnote"></span>
     <span>Genes <b>12,592</b> (plot only, no expression matrix)</span>
     <span>Scroll to zoom · drag to pan · click legend to filter · hover for details</span>
   </footer>
@@ -479,7 +551,11 @@ document.getElementById("ps").addEventListener("input",function(e){psize=+e.targ
 document.getElementById("reset").onclick=function(){zoom=1;offX=0;offY=0;draw();};
 window.addEventListener("resize",function(){draw();});
 
-if(/[?&]v=2/.test(location.search) && verIdx>=0){ sel[verIdx]={}; sel[verIdx][1]=true; }
+if(verIdx>=0){
+  var showV1=/[?&]v=1\b/.test(location.search);
+  sel[verIdx]={};
+  sel[verIdx][showV1?0:1]=true;
+}
 setField(ctIdx);
 computeVis(); buildNote(); draw();
 document.getElementById("msg").style.display="none";
@@ -488,7 +564,7 @@ document.getElementById("msg").style.display="none";
 
 <script>
 (function(){
-  var ROWS = [["ASGF", "ASG", 13109, 0, 132, 341, 12636, 839, 166, 17, 11614, 11.4], ["ASGM", "ASG", 13682, 0, 137, 512, 13033, 835, 78, 64, 12056, 11.88], ["BRF", "BR", 20071, 0, 201, 70, 19800, 912, 410, 2578, 15900, 20.78], ["BRM", "BR", 20739, 0, 208, 210, 20321, 1298, 197, 184, 18642, 10.11], ["FBF", "FB", 16794, 0, 168, 287, 16339, 994, 211, 1, 15133, 9.89], ["FBM", "FB", 17290, 0, 173, 666, 16451, 1115, 267, 1615, 13454, 22.19], ["HLF", "HL", 7518, 84, 76, 70, 7288, 477, 85, 18, 6708, 10.77], ["HLM", "HL", 8082, 90, 81, 76, 7835, 473, 59, 58, 7245, 10.36], ["INF", "IN", 20498, 0, 205, 515, 19778, 1279, 362, 169, 17968, 12.34], ["INM", "IN", 20890, 0, 209, 402, 20279, 1290, 259, 410, 18320, 12.3], ["MGF", "MG", 3128, 0, 32, 2, 3094, 201, 8, 25, 2860, 8.57], ["MGM", "MG", 18190, 0, 182, 0, 18008, 203, 19, 0, 17786, 2.22], ["MPTF", "MPT", 16272, 0, 163, 394, 15715, 304, 83, 109, 15219, 6.47], ["MPTM", "MPT", 11513, 0, 116, 72, 11325, 348, 179, 2081, 8717, 24.29], ["MSGF", "MSG", 12324, 0, 124, 1302, 10898, 728, 228, 254, 9688, 21.39], ["MSGM", "MSG", 4563, 0, 46, 238, 4279, 275, 64, 65, 3875, 15.08], ["PSGF", "PSG", 14797, 0, 148, 1, 14648, 655, 55, 0, 13938, 5.81], ["PSGM", "PSG", 15315, 0, 154, 187, 14974, 509, 183, 0, 14282, 6.75], ["PTGF", "PTG", 2056, 0, 21, 81, 1954, 109, 13, 157, 1675, 18.53], ["PTGM", "PTG", 5194, 0, 52, 213, 4929, 303, 76, 179, 4371, 15.85], ["OV", "OV", 8457, 0, 85, 964, 7408, 451, 836, 2097, 4024, 52.42], ["TE", "TE", 13300, 0, 133, 104, 13063, 850, 803, 26, 11384, 14.41]];
+  var ROWS = [["ASGF", "ASG", 13109, 0, 132, 341, 12636, 839, 166, 17, 11614, 11.4], ["ASGM", "ASG", 13682, 0, 137, 512, 13033, 835, 78, 64, 12056, 11.88], ["BRF", "BR", 20071, 0, 201, 70, 19800, 912, 410, 2578, 15900, 20.78], ["BRM", "BR", 20739, 0, 208, 210, 20321, 1298, 197, 184, 18642, 10.11], ["FBF", "FB", 16794, 0, 168, 287, 16339, 994, 211, 1, 15133, 9.89], ["FBM", "FB", 17290, 0, 173, 666, 16451, 1115, 267, 1615, 13454, 22.19], ["HLF", "HL", 7518, 84, 76, 70, 7288, 477, 85, 18, 6708, 10.77], ["HLM", "HL", 8082, 90, 81, 76, 7835, 473, 59, 58, 7245, 10.36], ["INF", "IN", 20498, 0, 205, 515, 19778, 1279, 362, 169, 17968, 12.34], ["INM", "IN", 20890, 0, 209, 402, 20279, 1290, 259, 410, 18320, 12.3], ["MGF", "MG", 3128, 0, 32, 2, 3094, 201, 8, 25, 2860, 8.57], ["MGM", "MG", 18190, 0, 182, 0, 18008, 203, 19, 0, 17786, 2.22], ["MPTF", "MPT", 16272, 0, 163, 394, 15715, 304, 83, 109, 15219, 6.47], ["MPTM", "MPT", 11513, 0, 116, 72, 11325, 348, 179, 2081, 8717, 24.29], ["MSGF", "MSG", 12324, 0, 124, 1302, 10898, 728, 228, 254, 9688, 21.39], ["MSGM", "MSG", 4563, 0, 46, 238, 4279, 275, 64, 65, 3875, 15.08], ["OV", "OV", 8457, 0, 85, 964, 7408, 451, 836, 2097, 4024, 52.42], ["PSGF", "PSG", 14797, 0, 148, 1, 14648, 655, 55, 0, 13938, 5.81], ["PSGM", "PSG", 15315, 0, 154, 187, 14974, 509, 183, 0, 14282, 6.75], ["PTGF", "PTG", 2056, 0, 21, 81, 1954, 109, 13, 157, 1675, 18.53], ["PTGM", "PTG", 5194, 0, 52, 213, 4929, 303, 76, 179, 4371, 15.85], ["TE", "TE", 13300, 0, 133, 104, 13063, 850, 803, 26, 11384, 14.41]];
   var built=false, modal=document.getElementById("modal"), tbl=document.getElementById("t4table");
   var fmt=function(n){return n.toLocaleString("en-US");};
   var COLS=[
@@ -530,6 +606,17 @@ document.getElementById("msg").style.display="none";
   function close(){ modal.classList.remove("on"); modal.setAttribute("aria-hidden","true"); }
   var ob=document.getElementById("t4open"); if(ob) ob.addEventListener("click",open);
   document.getElementById("t4close").addEventListener("click",close);
+  modal.addEventListener("click",function(e){ if(e.target===modal) close(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") close(); });
+})();
+</script>
+<script>
+(function(){
+  var modal=document.getElementById("modal2");
+  function open(){ modal.classList.add("on"); modal.setAttribute("aria-hidden","false"); }
+  function close(){ modal.classList.remove("on"); modal.setAttribute("aria-hidden","true"); }
+  var ob=document.getElementById("t2open"); if(ob) ob.addEventListener("click",open);
+  var cb=document.getElementById("t2close"); if(cb) cb.addEventListener("click",close);
   modal.addEventListener("click",function(e){ if(e.target===modal) close(); });
   document.addEventListener("keydown",function(e){ if(e.key==="Escape") close(); });
 })();
